@@ -1,0 +1,34 @@
+[2025-10-26 18:26:27] No config file found, using defaults.
+[2025-10-26 18:26:27] FileOrganizer initialized for folder: C:\Users\ASUS\Downloads
+[2025-10-26 18:26:27] Controller initialized. Ready.
+[2025-10-26 18:26:27] Application GUI started successfully.
+[2025-10-26 18:49:41] No config file found, using defaults.
+[2025-10-26 18:49:41] FileOrganizer initialized for folder: C:\Users\ASUS\Downloads
+[2025-10-26 18:49:41] Controller initialized. Ready.
+[2025-10-26 18:49:41] Application GUI started successfully.
+[2025-10-26 19:15:41] No config file found, using defaults.
+[2025-10-26 19:15:41] No config file found, using defaults.
+[2025-10-26 19:15:41] No config file found, using defaults.
+[2025-10-26 19:18:30] No config file found, using defaults.
+[2025-10-26 19:18:31] No config file found, using defaults.
+[2025-10-26 19:18:31] No config file found, using defaults.
+[2025-10-26 19:19:15] No config file found, using defaults.
+[2025-10-26 19:19:15] No config file found, using defaults.
+[2025-10-26 19:19:15] No config file found, using defaults.
+[2025-10-26 19:28:59] No config file found, using defaults.
+[2025-10-26 19:28:59] No config file found, using defaults.
+[2025-10-26 19:28:59] No config file found, using defaults.
+[2025-10-26 19:30:37] No config file found, using defaults.
+[2025-10-26 19:30:38] No config file found, using defaults.
+[2025-10-26 19:30:38] No config file found, using defaults.
+[2025-10-26 19:42:14] No config file found, using defaults.
+[2025-10-26 19:42:14] No config file found, using defaults.
+[2025-10-26 19:42:14] No config file found, using defaults.
+[2025-10-26 21:33:00] No config file found, using defaults.
+[2025-10-26 21:33:00] FileOrganizer initialized for folder: C:\Users\ASUS\Downloads
+[2025-10-26 21:33:00] Controller initialized. Ready.
+[2025-10-26 21:33:01] Application GUI started successfully.
+[2025-10-26 22:18:47] No config file found, using defaults.
+[2025-10-26 22:18:47] FileOrganizer initialized for folder: C:\Users\ASUS\Downloads
+[2025-10-26 22:18:47] Controller initialized. Ready.
+[2025-10-26 22:18:48] Application GUI started successfully.

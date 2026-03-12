@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- This file defines the UI layout. It's the "V" in MVC. -->
+<!-- It links to the MainWindowController, which is the "C". -->
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.organizer.controller.MainWindowController"
+            styleClass="root-pane">
+
+    <!-- TOP: Menu Bar and Toolbar -->
+    <top>
+        <VBox>
+            <MenuBar>
+                <Menu text="File">
+                    <MenuItem text="Select Directory..." onAction="#handleBrowseDirectory"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Exit" onAction="#handleExit"/>
+                </Menu>
+                <Menu text="Actions">
+                    <MenuItem text="Undo Last Operation" fx:id="undoMenuItem" onAction="#handleUndo" disable="true"/>
+                    <MenuItem text="Create Backup" onAction="#handleBackup"/>
+                    <MenuItem text="Restore from Backup" onAction="#handleRestore"/>
+                </Menu>
+                <Menu text="Help">
+                    <MenuItem text="About" onAction="#handleAbout"/>
+                </Menu>
+            </MenuBar>
+            <ToolBar styleClass="main-toolbar">
+                <Button fx:id="startButton" text="Start Organization" onAction="#handleStartOrganization" disable="true" styleClass="start-button"/>
+                <Separator/>
+                <Button fx:id="undoButton" text="Undo" onAction="#handleUndo" disable="true"/>
+                <Button text="Backup" onAction="#handleBackup"/>
+                <Button text="Restore" onAction="#handleRestore"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Label text="Smart File Organizer" styleClass="header-title"/>
+            </ToolBar>
+        </VBox>
+    </top>
+
+    <!-- CENTER: Main Content (Settings and Log) -->
+    <center>
+        <SplitPane dividerPositions="0.45" styleClass="split-pane">
+            <!-- Left Side: Settings -->
+            <AnchorPane minWidth="350">
+                <VBox spacing="15" AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10" AnchorPane.rightAnchor="10" AnchorPane.bottomAnchor="10">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    
+                    <Label text="1. Select Target Directory" styleClass="section-header"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="directoryPathField" HBox.hgrow="ALWAYS" promptText="No directory selected..." editable="false"/>
+                        <Button text="Browse..." onAction="#handleBrowseDirectory"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <Label text="2. Choose Organization Mode" styleClass="section-header"/>
+                    <VBox spacing="10" styleClass="options-box">
+                        <padding>
+                            <Insets top="10" right="15" bottom="15" left="15"/>
+                        </padding>
+                        <fx:define>
+                            <ToggleGroup fx:id="organizationModeToggle"/>
+                        </fx:define>
+                        
+                        <!-- Simple Mode -->
+                        <RadioButton fx:id="simpleModeRadio" text="Simple Mode (Choose one)" toggleGroup="$organizationModeToggle" selected="true"/>
+                        <VBox fx:id="simpleOptionsBox" spacing="5" styleClass="indented-box">
+                            <fx:define>
+                                <ToggleGroup fx:id="simpleOrganizationTypeToggle"/>
+                            </fx:define>
+                            <RadioButton fx:id="organizeByTypeRadio" text="Organize by Type" toggleGroup="$simpleOrganizationTypeToggle" selected="true"/>
+                            <RadioButton fx:id="organizeBySizeRadio" text="Organize by Size" toggleGroup="$simpleOrganizationTypeToggle"/>
+                            <RadioButton fx:id="organizeByDateRadio" text="Organize by Date" toggleGroup="$simpleOrganizationTypeToggle"/>
+                        </VBox>
+
+                        <Separator/>
+                        
+                        <!-- NEW FEATURE: Combined Mode -->
+                        <RadioButton fx:id="combinedModeRadio" text="Combined Mode (Stack rules)" toggleGroup="$organizationModeToggle"/>
+                        <VBox fx:id="combinedOptionsBox" spacing="5" styleClass="indented-box" disable="true">
+                            <CheckBox fx:id="combineByTypeCheck" text="... by Type"/>
+                            <CheckBox fx:id="combineByDateCheck" text="... by Date"/>
+                            <CheckBox fx:id="combineBySizeCheck" text="... by Size"/>
+                            <Label text="(Rules are applied in order: Type -> Date -> Size)" styleClass="small-text"/>
+                        </VBox>
+                    </VBox>
+                </VBox>
+            </AnchorPane>
+
+            <!-- Right Side: Log Output -->
+            <AnchorPane>
+                <VBox spacing="5" AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10" AnchorPane.rightAnchor="10" AnchorPane.bottomAnchor="10">
+                    <Label text="Application Log" styleClass="section-header"/>
+                    <TextArea fx:id="logTextArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS" styleClass="log-area"/>
+                </VBox>
+            </AnchorPane>
+        </SplitPane>
+    </center>
+
+    <!-- BOTTOM: Status Bar -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="status-bar">
+            <padding>
+                <Insets top="5" right="10" bottom="5" left="10"/>
+            </padding>
+            <Label fx:id="statusLabel" text="Ready." HBox.hgrow="ALWAYS" minWidth="200"/>
+            <ProgressBar fx:id="progressBar" progress="0.0" prefWidth="200"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

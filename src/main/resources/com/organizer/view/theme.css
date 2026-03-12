@@ -1,0 +1,129 @@
+/* --- Base Theme --- */
+.root {
+    -fx-base: #3a3a3a; /* Base color for controls */
+    -fx-background: #2b2b2b; /* Overall background */
+    -fx-control-inner-background: #454545; /* TextFields, TextAreas */
+    -fx-control-inner-background-alt: #3a3a3a; /* ComboBox, Lists */
+    
+    -fx-text-fill: #e0e0e0; /* Main text color */
+    -fx-accent: #0078d7; /* Accent color (progress bar, highlights) */
+    -fx-default-button: #0078d7; /* Default button color */
+}
+
+.root-pane {
+    -fx-background-color: -fx-background;
+}
+
+/* --- Headers and Text --- */
+.section-header {
+    -fx-font-size: 1.2em;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-accent;
+    -fx-border-color: #555;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 0 5 0;
+}
+
+.header-title {
+    -fx-font-size: 1.2em;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f0f0f0;
+}
+
+.small-text {
+    -fx-font-size: 0.85em;
+    -fx-text-fill: #a0a0a0;
+}
+
+/* --- Controls: Buttons, Radio, CheckBox --- */
+.button {
+    -fx-background-color: linear-gradient(#5a5a5a, #4a4a4a);
+    -fx-text-fill: -fx-text-fill;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: #666;
+    -fx-padding: 5 15 5 15;
+}
+
+.button:hover {
+    -fx-background-color: linear-gradient(#6a6a6a, #5a5a5a);
+}
+
+.button:pressed {
+    -fx-background-color: #404040;
+}
+
+/* Special "Start" button */
+.start-button {
+    -fx-background-color: -fx-accent;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+}
+
+.start-button:hover {
+    -fx-background-color: derive(-fx-accent, 20%);
+}
+
+.start-button:pressed {
+    -fx-background-color: derive(-fx-accent, -10%);
+}
+
+.radio-button, .check-box {
+    -fx-text-fill: -fx-text-fill;
+}
+
+.radio-button:selected .dot,
+.check-box:selected .box {
+    -fx-background-color: -fx-accent;
+}
+
+/* --- Layout Containers --- */
+.options-box {
+    -fx-background-color: #3c3c3c;
+    -fx-background-radius: 8;
+    -fx-border-color: #555;
+    -fx-border-radius: 8;
+}
+
+.indented-box {
+    -fx-padding: 5 0 5 25; /* Indent options */
+}
+
+/* --- Text/Log Area --- */
+.log-area {
+    -fx-font-family: "Consolas", "Monospaced", monospace;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: #555;
+}
+.log-area .content {
+     -fx-background-color: -fx-control-inner-background;
+}
+
+/* --- Tool/Status Bars --- */
+.main-toolbar {
+    -fx-background-color: #3c3c3c;
+    -fx-border-color: #222;
+    -fx-border-width: 0 0 1 0;
+}
+
+.status-bar {
+    -fx-background-color: #3c3c3c;
+    -fx-border-color: #222;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* --- Progress Bar --- */
+.progress-bar .bar {
+    -fx-background-color: -fx-accent;
+    -fx-background-insets: 1;
+    -fx-background-radius: 3;
+    -fx-padding: 0.3em;
+}
+
+/* --- Split Pane --- */
+.split-pane-divider {
+    -fx-background-color: #555;
+    -fx-padding: 0 1 0 1;
+}
